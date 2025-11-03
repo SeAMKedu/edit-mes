@@ -1,0 +1,202 @@
+{% extends "index.html" %}
+
+{% block content %}
+<br>
+
+<button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#mfg-new">
+    <i class="fas fa-fw fa-plus-circle"></i> Create New
+</button>
+
+<!--Table of the manufacturing orders-->
+<div class="table-responsive">
+    <table class="table" id="mfg-table">
+        <thead>
+            <tr>
+                <th>Actions</th>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Product</th>
+                <th>Created</th>
+                <th>Started</th>
+                <th>Finished</th>
+                <th>Quantity</th>
+                <th>Steps</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!--Modal for creating a new manufacturing order-->
+<div class="modal" id="mfg-new">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">New Manufacturing Order: <span id="mfg-new-name"></span></h4>
+            </div>
+            <div class="modal-body">
+                <!--Tab menu-->
+                <div class="tab">
+                    <button class="tablink" onclick="showProductTab(event, 'tab-phone')" id="mfg-tab">
+                        <i class="fas fa-fw fa-mobile-alt"></i> Cell Phone
+                    </button>
+                    <button class="tablink" onclick="showProductTab(event, 'tab-support')">
+                        <i class="fas fa-fw fa-play"></i> Support
+                    </button>
+                </div>
+                
+                <!--Tab for the cell phone-->
+                <div class="tabcontent mb-2" id="tab-phone">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <p><b>Select Cover:</b></p>
+                            <div class="form-group btn-group-justified">
+                                <button class="btn btn-dark btn4" type="button" onclick="setCover(2)">Black</button>
+                                <button class="btn btn-primary btn4" type="button" onclick="setCover(3)">Blue</button>
+                                <button class="btn btn-secondary btn4" type="button" onclick="setCover(4)">Gray</button>
+                                <button class="btn btn-danger btn4" type="button" onclick="setCover(5)">Red</button>
+                            </div>
+                            <p><b>Select Board:</b></p>
+                            <div class="form-group btn-group-justified">
+                                <button class="btn btn-success btn3" type="button" onclick="setBoard(1)">Green</button>
+                                <button class="btn btn-primary btn3" type="button" onclick="setBoard(3)">Blue</button>
+                                <button class="btn btn-danger btn3" type="button" onclick="setBoard(5)">Red</button>
+                            </div>
+                            <p><b>Select Left Fuse:</b></p>
+                            <div class="form-group btn-group-justified">
+                                <button class="btn btn-outline-dark btn4" type="button" onclick="setFuseL(0)">None</button>
+                                <button class="btn btn-outline-dark btn4" type="button" onclick="setFuseL(1)">Normal</button>
+                                <button class="btn btn-primary btn4" type="button" onclick="setFuseL(3)">Blue</button>
+                                <button class="btn btn-danger btn4" type="button" onclick="setFuseL(5)">Red</button>
+                            </div>
+                            <p><b>Select Right Fuse:</b></p>
+                            <div class="form-group btn-group-justified">
+                                <button class="btn btn-outline-dark btn4" type="button" onclick="setFuseR(0)">None</button>
+                                <button class="btn btn-outline-dark btn4" type="button" onclick="setFuseR(1)">Normal</button>
+                                <button class="btn btn-primary btn4" type="button" onclick="setFuseR(3)">Blue</button>
+                                <button class="btn btn-danger btn4" type="button" onclick="setFuseR(5)">Red</button>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <p><b>Product Image:</b></p>
+                            <img id="img-phone" class="img-fluid" src="/static/img/phones/21000.png" alt="image-phone">
+                            <p><b>Part Number: </b><span id="pno-phone">21000</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!--Tab for the support-->
+                <div class="tabcontent mb-2" id="tab-support">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">Distance D1 (50-120 mm)</span>
+                                <label for="support-d1"></label>
+                                <input type="number" class="form-control" id="support-d1" min="50" max="120" value="100" step="5">
+                            </div>
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">Distance D2 (50-120 mm)</span>
+                                <label for="support-d2"></label>
+                                <input type="number" class="form-control" id="support-d2" min="50" max="120" value="100" step="5">
+                            </div>
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">Distance D3 (50-120 mm)</span>
+                                <label for="support-d3"></label>
+                                <input type="number" class="form-control" id="support-d3" min="50" max="120" value="100" step="5">
+                            </div>
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">Force F (10-1000 N)</span>
+                                <label for="support-f"></label>
+                                <input type="number" class="form-control" id="support-f" min="10" max="1000" value="1000" step="5">
+                            </div>
+                            <button class="btn btn-primary" id="mfg-fea" onclick="feaPOST()">
+                                <i id="fea-spinner"></i> Finite Element Analysis
+                            </button>
+                            <p id="fea-note"></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p><b>Product Image:</b></p>
+                            <img class="img-fluid" id="img-support" src="/static/img/70000.png" alt="support-product-image">
+                            <p><b>Part number: </b>70000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!--The quantity of the products to be manufactured-->
+                <div id="mfg-quantity">
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label><b>Quantity:</b></label>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="input-group">
+                                <button class="btn btn-primary" type="button" onclick="qtyMinus()" title="quantity-minus">
+                                    <i class="fas fa-minus-circle"></i>
+                                </button>
+                                <label for="input-qty"></label>
+                                <input class="form-control text-center" id="input-qty" type="text" size="2" value="1" disabled>
+                                <button class="btn btn-primary" type="button" onclick="qtyPlus()" title="quantity-plus">
+                                    <i class="fas fa-plus-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" id="mfg-create" onclick="orderPOST()" data-bs-dismiss="modal">
+                    <i class="fas fa-fw fa-plus-circle"></i> Create New
+                </button>
+                <button type="button" class="btn btn-warning" id="mfg-reset" onclick="orderReset()">
+                    <i class="fas fa-fw fa-undo"></i> Reset
+                </button>
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                    <i class="fas fa-fw fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Actions of the manufacturing order-->
+<div class="modal" id="mfg-actions">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Start or delete a manufacturing order</h4>
+            </div>
+            <div class="modal-body">
+                <p><b>ID: </b><span id="mfg-order-id"></span></p>
+                <p><b>Name: </b><span id="mfg-order-name"></span></p>
+                <p><b>Status: </b><span id="mfg-order-status"></span></p>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" name="mfg-sim" id="mfg-env" checked>
+                    <label class="form-check-label" for="mfg-run-in-sim">Run in the simulation model</label>
+                </div>
+                <p></p>
+                <button type="button" class="btn btn-success" id="mfg-start" onclick="orderPATCH()" data-bs-dismiss="modal">
+                    <i class="fas fa-fw fa-play"></i> Start
+                </button>
+                <button type="button" class="btn btn-danger" id="mfg-delete" onclick="orderDELETE()" data-bs-dismiss="modal">
+                    <i class="fas fa-fw fa-trash-alt"></i> Delete
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                    <i class="fas fa-fw fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/fea.js"></script>
+<script src="/static/js/mfg.js"></script>
+<script>document.getElementById("mfg-tab").click();</script>
+<script>ordersGET();</script>
+{% endblock %}

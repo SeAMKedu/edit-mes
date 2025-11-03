@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/static/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/static/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="/static/css/mystyles.css">
+    <script src="/static/js/lib/jquery-3.7.1.min.js"></script>
+    <script src="/static/js/lib/bootstrap.bundle.min.js"></script>
+    <title>SEAMK | EDIT MES</title>
+</head>
+<body>
+    <!--Top navigation bar-->
+    <nav class="topnav" id="topnav">
+        <a href="/web/home" class="{{ 'active' if path == 'home' else ''}}">
+            <i class="fas fa-fw fa-home"></i> Home
+        </a>
+        <a href="/web/mfg" class="{{ 'active' if path == 'mfg' else ''}}">
+            <i class="fas fa-fw fa-clipboard-list"></i> Manufacturing Orders
+        </a>
+        <a href="/web/cpf" class="{{ 'active' if path == 'cpf' else ''}}">
+            <i class="fas fa-fw fa-industry"></i> Cell Phone Factory
+        </a>
+        <a href="/web/fms" class="{{ 'active' if path == 'fms' else ''}}">
+            <i class="fas fa-fw fa-industry"></i> FMS Cell
+        </a>
+        <div class="topnav-right">
+            <a href="/docs#"><i class="fas fa-fw fa-question-circle"></i> API Documentation</a>
+            <a href="/redoc"><i class="fas fa-fw fa-question-circle"></i> Redoc</a>
+            <a href="javascript:void(0)" class="icon" onclick="showDocLinks()">
+                <i class="fa fa-fw fa-bars"></i>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!--Alerts-->
+        <div class="alert alert-dismissible fade show" role="alert" id="{{path}}-alert" style="display: none;">
+            <i id="{{path}}-alert-icon"></i>
+            <strong><span id="{{path}}-alert-type"></span></strong><span id="{{path}}-alert-info"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" id="{{path}}-alert-close"></button>
+        </div>
+
+        {% block content %}
+        {% endblock %}
+
+        <script src="/static/js/config.js"></script>
+        <script src="/static/js/common.js"></script>
+        {% block scripts %}
+        {% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+# Database
+database:
+  url: sqlite:///database/mes.db
+  connect_args:
+    check_same_thread: False
+
+# Flexible Manufacturing System (FMS)
+fms:
+  crane:
+    name: Stacker Crane
+    abbr: crane
+    subprg:
+      from_lstat: FromLStat
+      from_mcent: FromMCent
+      from_pbank: FromPBank
+      from_shelf: FromShelf
+      to_lstat: ToLStat
+      to_mcent: ToMCent
+      to_pbank: ToPBank
+      to_shelf: ToShelf
+  lstat:
+    name: Loading Station
+    abbr: lstat
+    subprg:
+      carrier_in: CarrierIn
+      carrier_out: CarrierOut
+      rotate_cw: RotateTableCW
+      rotate_ccw: RotateTableCCW
+  mcent:
+    name: Machining Center
+    abbr: mcent
+    subprg:
+      doors_close: DoorsClose
+      doors_open: DoorsOpen
+      rotate_cw: RotateTableCW
+      rotate_ccw: RotateTableCCW
+      machine_part: MachinePart
+  robot:
+    name: Robot
+    abbr: robot
+    subprg:
+      from_epallet: FromEPallet
+      from_mpallet: FromMPallet
+      from_mvision: FromMVision
+      to_epallet: ToEPallet
+      to_mpallet: ToMPallet
+      to_mvision: ToMVision
+
+# Manufacturing orders
+mfg_order:
+  status:
+    pending: Pending
+    queued: Queued
+    running: Running
+    finished: Finished
+    error: Error
+
+# NC Program
+nc_prg:
+  dist_to_edge: 15
+  mcx_file: M:\\TYO\\HANKE\\EDIT\\SUPPORTPART.EMCAM
+  program_num: O5900
+  tool_def: T40  - 12 R390-11-ALU       - H40  - D40  - D12.000mm - R0.400mm
+  tool_radius: 6
+
+# Product definitions
+products:
+  phone:
+    name: Cell Phone
+    workcycle:
+      name: Assembly
+      steps: 5
+  support:
+    name: Support
+    workcycle:
+      name: Machining
+      steps: 21
+
+# Socket config
+sockets:
+  mes:
+    host: 127.0.0.1
+    port: 20000
+  plant_sim:
+    host: 127.0.0.1
+    port: 3000
+  visual_comp:
+    host: 127.0.0.1
+    port: 40000

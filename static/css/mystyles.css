@@ -1,0 +1,128 @@
+/*===================================================================
+/ Buttons
+/==================================================================*/
+/* Three buttons of equal length */
+.btn3 {
+    width: 32.4%;
+}
+
+/* Four buttons of equal length */
+.btn4 {
+    width: 24%;
+}
+
+/* Justified button group */
+.btn-group-justified {
+    width: 100%;
+}
+
+/*===================================================================
+/ Navigation Bar
+/==================================================================*/
+/* Navigation bar */
+.topnav {
+    background-color: #333333;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Hide the hamburger icon */
+.topnav .icon {
+    display: none;
+}
+
+/* Links on the navigation bar */
+.topnav a {
+    color: #ffffff;
+    float: left;
+    font-size: 17px;
+    padding: 12px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Active link */
+.topnav a.active {
+    background-color: #4caf50;
+}
+
+/* Links on mouse-over */
+.topnav a:hover {
+    background-color: black;
+}
+
+/* Links on the right hand side of the navigation bar */
+.topnav-right {
+    float: right;
+}
+
+/* Stack the links vertically on small screens */
+@media screen and (max-width: 900px) {
+    /* Hide the links except the first one (home) */
+    .topnav a:not(:first-child) {
+        float: none;
+        display: none;
+    }
+    .topnav-right a {
+        float: none;
+        display: none;
+    }
+    /* Show the hamburger icon on the right */
+    .topnav a.icon {
+        float: right;
+        display: block;
+    }
+    .topnav.responsive {
+        position: relative;
+    }
+    .topnav.responsive a.icon {
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+    .topnav.responsive a {
+        float: none;
+        display: block;
+        text-align: left;
+    }
+}
+
+/*===================================================================
+/ Tabs
+/==================================================================*/
+.tab {
+    overflow: hidden;
+    background-color: #333333;
+    width: 100%;
+}
+
+/* Buttons for selecting the product to be manufactured */
+.tab button {
+    background-color: inherit;
+    color: #ffffff;
+    float: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    transition: 0.3s;
+    width: 50%;
+}
+
+/* Product selection buttons on mouse-over */
+.tab button:hover {
+    background-color: #000000;
+}
+
+/* Background color of the clicked product selection button */
+.tab button.active {
+    background-color: #4caf50;
+}
+
+/* The section where the product parameters are given */
+.tabcontent {
+    display: none;
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-top: none;
+}

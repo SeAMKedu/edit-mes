@@ -1,0 +1,174 @@
+{% extends "index.html" %}
+
+{% block content %}
+<br>
+<h3>Device Management</h3>
+<form>
+    <div class="input-group mb-3">
+        <label class="input-group-text" for="fms-device">Device</label>
+        <select class="form-select" id="fms-device" onchange="onSelectDevice(this.value)">
+            <option value="crane">{{ config.crane.name }}</option>
+            <option value="lstat">{{ config.lstat.name }}</option>
+            <option value="mcent">{{ config.mcent.name }}</option>
+            <option value="robot">{{ config.robot.name }}</option>
+        </select>
+    </div>
+    <div class="input-group mb-3">
+        <label class="input-group-text" for="fms-crane-subprg">Subprogram</label>
+        <select class="form-select" id="fms-crane-subprg" onchange="onCraneSubprg(this.value)">
+            <option value="1">{{ config.crane.subprg.from_lstat }}</option>
+            <option value="2">{{ config.crane.subprg.from_mcent }}</option>
+            <!--<option value="3">{{ config.crane.subprg.from_pbank }}</option>-->
+            <option value="4">{{ config.crane.subprg.from_shelf }}</option>
+            <option value="5">{{ config.crane.subprg.to_lstat }}</option>
+            <option value="6">{{ config.crane.subprg.to_mcent }}</option>
+            <!--<option value="7">{{ config.crane.subprg.to_pbank }}</option>-->
+            <option value="8">{{ config.crane.subprg.to_shelf }}</option>
+        </select>
+        <select class="form-select" id="fms-lstat-subprg">
+            <option>{{ config.lstat.subprg.carrier_in }}</option>
+            <option>{{ config.lstat.subprg.carrier_out }}</option>
+            <option>{{ config.lstat.subprg.rotate_cw }}</option>
+            <option>{{ config.lstat.subprg.rotate_ccw }}</option>
+        </select>
+        <select class="form-select" id="fms-mcent-subprg">
+            <option>{{ config.mcent.subprg.doors_close }}</option>
+            <option>{{ config.mcent.subprg.doors_open }}</option>
+            <option>{{ config.mcent.subprg.rotate_cw }}</option>
+            <option>{{ config.mcent.subprg.rotate_ccw }}</option>
+        </select>
+        <select class="form-select" id="fms-robot-subprg">
+            <option>{{ config.robot.subprg.from_epallet }}</option>
+            <option>{{ config.robot.subprg.from_mpallet }}</option>
+            <option>{{ config.robot.subprg.from_mvision }}</option>
+            <option>{{ config.robot.subprg.to_epallet }}</option>
+            <option>{{ config.robot.subprg.to_mpallet }}</option>
+            <option>{{ config.robot.subprg.to_mvision }}</option>
+        </select>
+    </div>
+    <div class="input-group mb-3">
+        <label class="input-group-text" for="fms-shelf-pos">Shelf position</label>
+        <select class="form-select" id="fms-shelf-pos" disabled>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+        </select>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="fmsSubprgPOST()">Run Subprogram</button>
+</form>
+
+<br>
+<h3>Inventory</h3>
+<div class="table-responsive mt-3">
+    <table class="table" id="fms-table">
+        <tbody>
+            <tr>
+                <td class="fms-inv" id="fms-inv-1">1</td>
+                <td class="fms-inv" id="fms-inv-2">2</td>
+                <td class="fms-inv" id="fms-inv-5">5</td>
+                <td class="fms-inv" id="fms-inv-6">6</td>
+                <td class="fms-inv" id="fms-inv-7">7</td>
+                <td class="fms-inv" id="fms-inv-8">8</td>
+                <td class="fms-inv" id="fms-inv-11">11</td>
+                <td class="fms-inv" id="fms-inv-12">12</td>
+                <td class="fms-inv" id="fms-inv-13">13</td>
+                <td class="fms-inv" id="fms-inv-22">22</td>
+                <td class="fms-inv" id="fms-inv-23">23</td>
+                <td class="fms-inv" id="fms-inv-24">24</td>
+                <td class="fms-inv" id="fms-inv-25">25</td>
+            </tr>
+            <tr>
+                <td class="fms-inv" id="fms-inv-3">3</td>
+                <td class="fms-inv" id="fms-inv-4">4</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="fms-inv" id="fms-inv-14">14</td>
+                <td class="fms-inv" id="fms-inv-15">15</td>
+                <td></td>
+                <td></td>
+                <td class="fms-inv" id="fms-inv-26">26</td>
+                <td class="fms-inv" id="fms-inv-27">27</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="fms-inv" id="fms-inv-9">9</td>
+                <td></td>
+                <td class="fms-inv" id="fms-inv-16">16</td>
+                <td class="fms-inv" id="fms-inv-17">17</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="fms-inv" id="fms-inv-18">18</td>
+                <td class="fms-inv" id="fms-inv-19">19</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="fms-inv" id="fms-inv-10">10</td>
+                <td></td>
+                <td class="fms-inv" id="fms-inv-20">20</td>
+                <td class="fms-inv" id="fms-inv-21">21</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/fms.js"></script>
+<script>onSelectDevice("crane");</script>
+<script>fmsInventoryGET();</script>
+{% endblock %}
